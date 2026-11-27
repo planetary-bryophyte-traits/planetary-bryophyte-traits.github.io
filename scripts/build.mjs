@@ -16,7 +16,7 @@ import { sciencePage } from "../src/science.mjs";
 const root = fileURLToPath(new URL("../", import.meta.url));
 const out = path.join(root, "dist");
 const origin = new URL(
-  process.env.TAB_SITE_URL || "https://gujiqi.github.io/TAB/",
+  process.env.TAB_SITE_URL || "https://planetary-bryophyte-traits.github.io/",
 );
 if (!origin.pathname.endsWith("/")) origin.pathname += "/";
 const route = (page, lang) =>

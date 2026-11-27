@@ -63,7 +63,7 @@ npm run dev
 
 ## 部署到 GitHub Pages
 
-目标仓库为 [gujiqi/TAB](https://github.com/gujiqi/TAB)，预设项目路径为 `/TAB/`。页面使用真实子目录及相对资源路径，支持直接打开子页面和刷新。变更域名或项目路径时，用 `TAB_SITE_URL` 设置正式站点的完整基地址，并同步修改本地预览前缀或端口。该变量仅影响 canonical、hreflang、站点地图和分享元数据。
+目标仓库为 [planetary-bryophyte-traits.github.io](https://github.com/planetary-bryophyte-traits/planetary-bryophyte-traits.github.io)，线上站点位于根路径，本机预览路径为 `/TAB/`。页面使用真实子目录及相对资源路径，支持直接打开子页面和刷新。变更域名或项目路径时，用 `TAB_SITE_URL` 设置正式站点的完整基地址，并同步修改本地预览前缀或端口。该变量仅影响 canonical、hreflang、站点地图和分享元数据。
 
 1. 公开之前核对下表、准备公开的 Git 历史以及本次构建的 `dist/` 文件。取得项目方对本次公开范围的授权。
 2. 免费公共仓库部署时，将仅含获准源码与素材的目标仓库设为 Public。在 **Settings → Pages → Build and deployment → Source** 选择 **GitHub Actions**。
