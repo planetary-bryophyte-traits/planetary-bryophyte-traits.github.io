@@ -11,11 +11,11 @@ export function home(lang, { asset, link }) {
   const metrics = [
     [
       "sprout",
-      "10,152",
-      t("Species names", "物种名称"),
+      "13,585",
+      t("Bryophyte species · 68.6% worldwide", "苔藓植物物种 · 全球占比 68.6%"),
       t(
-        "In the project compilation, including names awaiting reconciliation.",
-        "项目汇编所涉及，含有待归并的名称。",
+        "Share of global bryophyte species covered by TAB.",
+        "按项目统计，TAB 已覆盖全球 68.6% 的苔藓植物物种。",
       ),
     ],
     [
