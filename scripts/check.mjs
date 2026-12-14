@@ -3,6 +3,18 @@ import { readFile, readdir, stat } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { pages } from "../src/meta.mjs";
+import { descriptions } from "../src/trait-descriptions.mjs";
+import { groups } from "../src/framework.mjs";
+
+const subgroups = Object.values(groups).flat().map(([name]) => name);
+for (const [name, notes] of Object.entries(descriptions)) {
+  assert.equal(subgroups.filter((key) => key === name).length, 1, name);
+  assert(notes.length > 0, name);
+  for (const note of notes) {
+    assert.equal(note.length, 4, name);
+    assert(note.every((text) => typeof text === "string" && text.trim()), name);
+  }
+}
 const root = fileURLToPath(new URL("../dist/", import.meta.url));
 const entries = await readdir(root, { recursive: true, withFileTypes: true });
 const files = entries
@@ -25,6 +37,13 @@ for (const file of files) {
   const ids = new Set(
     [...content.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]),
   );
+  if (path.basename(path.dirname(file)) === "database") {
+    assert.equal(
+      [...ids].filter((id) => id.startsWith("trait-")).length,
+      Object.values(descriptions).flat().length,
+      relative + " missing or duplicate description anchors",
+    );
+  }
   for (const [, ref] of content.matchAll(/\s(?:href|src)="([^"]+)"/g)) {
     if (/^[a-z]+:|^\/\//i.test(ref)) continue;
     const [part, hash] = ref.split("#");

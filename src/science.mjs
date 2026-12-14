@@ -1,4 +1,5 @@
 import { groups } from "./framework.mjs";
+import { descriptions } from "./trait-descriptions.mjs";
 
 const literature = {
   bryoatt: "https://nora.nerc.ac.uk/id/eprint/1131/",
@@ -41,6 +42,10 @@ function image(asset, file, alt) {
 
 function internal(link, slug, label) {
   return `<a class="sc-link" href="${link(slug)}">${label}</a>`;
+}
+
+function contactLinks(t) {
+  return `<address class="sc-contact"><a class="sc-link" href="https://gujiqi.github.io/">${t("Jiqi Gu", "谷际岐 · Jiqi Gu")} ↗</a><a class="sc-link" href="mailto:jiqigu@outlook.cn">jiqigu@outlook.cn</a></address>`;
 }
 
 function about({ t, asset, link }) {
@@ -111,7 +116,17 @@ function about({ t, asset, link }) {
         t("Explore the scientific framework", "查看数据库的科学框架"),
       ),
   );
-  return origin + context + questions;
+  const lead = section(
+    t("Founder and project lead", "项目发起人与负责人"),
+    paragraph(
+      t(
+        'Jiqi Gu is a PhD student in ecology at Beijing Normal University and a doctoral researcher at the University of Jyväskylä. Gu founded and leads Traits Across Bryophytes (TAB) and is a member of <a class="sc-link" href="https://www.helsinki.fi/en/projects/lifeplan">LIFEPLAN</a> (A Planetary Inventory of Life), an international biodiversity monitoring project.',
+        "谷际岐是行星苔藓植物性状联合项目（Traits Across Bryophytes，TAB）发起人兼负责人，北京师范大学生态学在读博士生、于韦斯屈莱大学博士研究员，同时也是国际生物多样性监测项目 LIFEPLAN（行星生命清查）成员。",
+      ),
+    ) + contactLinks(t),
+    "project-lead",
+  );
+  return origin + lead + context + questions;
 }
 
 // Original schematic of a typical moss shoot. Repeated, overlapping leaf outlines are stylised.
@@ -314,9 +329,31 @@ function database({ t, link, zh }) {
       ),
     ],
   ];
+  const finder = `<div class="sc-finder" id="descriptions">
+    <div><h2>${t("Trait descriptions", "性状详解")}</h2>
+    <p>${t("Open a group below to see how each character is described. A single character can have several coded states. The examples explain the terminology and do not imply that every species has been assessed.", "展开下方分组，可查看各项特征的含义与记录方式。一个性状可以有多个编码状态。示例用于解释术语，具体物种的记录完整程度需另行核实。")}</p></div>
+    <div class="sc-lookup" hidden>
+      <label for="find-description">${t("Find a description", "查找性状说明")}</label>
+      <input id="find-description" type="search" placeholder="${t("Try costa or spore diameter", "例如中肋、孢子直径或森林亲和度")}" aria-controls="description-results">
+      <output for="find-description" role="status"></output>
+      <ul id="description-results"></ul>
+    </div>
+  </div>`;
+  function notes(group, label) {
+    const entries = descriptions[group];
+    if (!entries) return "";
+    const items = entries.map(([en, cn, text, translation]) => {
+      const id = "trait-" + en.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/-$/, "");
+      return `<div id="${id}" tabindex="-1"><dt>${t(en, cn)}${zh ? ` <span lang="en">${en}</span>` : ""}</dt><dd>${t(text, translation)}</dd></div>`;
+    });
+    const title = t(entries.length === 1 ? "View description" : "View descriptions", "查看详解");
+    return `<details class="sc-notes"><summary aria-label="${title} · ${label} (${entries.length})">${title} (${entries.length})</summary><dl>${items.join("")}</dl></details>`;
+  }
   function groupedRows(key) {
     return listRows(
-      groups[key].map((row) => [row[zh ? 1 : 0], row[zh ? 3 : 2]]),
+      groups[key].map(([en, cn, example, translation]) => [
+        t(en, cn), t(example, translation) + notes(en, t(en, cn)),
+      ]),
     );
   }
   const figure = `<figure class="sc-tree"><div class="sc-tree-root"><span>${t("Shared taxon identity", "共同分类单元标识")}</span><strong>Taxon ID</strong></div><div class="sc-tree-branches">${modules.map(([id, num, title]) => `<a href="#module-${id}"><span>${num}</span>${title}</a>`).join("")}</div><figcaption>${t("Four modules linked through taxonomy. Select a branch to explore its scope.", "四个模块通过分类单元相连。选择分支可查看其收录范围设计。")}</figcaption></figure>`;
@@ -354,13 +391,20 @@ function database({ t, link, zh }) {
     .join("");
   return (
     figure +
+    finder +
     sections +
     section(
       t("How to read a classification", "如何理解分类与检索标签"),
       paragraph(
         t(
-          "A spore diameter belongs to morphology, its biological entity is a spore, and a researcher may look it up under dispersal. The attribute, measured entity and research keyword can therefore be queried independently. The dictionary preserves its original codes and definitions alongside separately maintained framework mappings.",
-          "以孢子直径为例，其属性分类为形态与解剖，测量对象是孢子，研究者也可能从传播主题检索它。因此，属性、生物学对象和研究标签需要独立组织。词典保留原始编码与定义，新框架通过单独维护的映射关联。",
+          "The TAB framework groups spore diameter under morphology. The object measured is a spore, and a researcher may study it in relation to dispersal. These distinctions let the framework link a character to several research questions while preserving its original definition.",
+          "在 TAB 框架中，孢子直径归入形态与解剖，测量对象是孢子，研究者也可能从传播的角度研究它。区分属性、对象和研究主题，有助于在保留原始定义的同时，把同一个性状关联到多个研究问题。",
+        ),
+      ) +
+      paragraph(
+        t(
+          "In the glossary, a binary value of 1 means that the named state applies. For example, 1 for “costa absent” means that the leaf lacks a midrib. A blank or NA means the state is unknown. Ordered scores and size intervals retain the scale of the original source.",
+          "词典中二元编码的 1 表示符合该项描述。例如，“无中肋”记为 1 表示叶片确实没有中肋。空白或 NA 表示状态未知。有序等级与大小区间沿用原始资料的量表。",
         ),
       ) +
         internal(
@@ -738,10 +782,11 @@ function network({ t, link, asset }) {
     t("Contacts and participation", "联系与参与"),
     paragraph(
       t(
-        "The collaboration network is planned. A submission channel and a directory of participating researchers and institutions will appear here when contacts, roles and permission to list them have been confirmed.",
-        "科研协作网络处于规划阶段。正式联系渠道、成员角色及展示授权确认后，这里将公布数据提交方式，并列出参与研究者与机构。",
+        `For questions about trait definitions, potential contributions or research collaborations, contact Jiqi Gu, <a class="sc-link" href="${link("about")}#project-lead">founder and project lead of TAB</a>.`,
+        `如需讨论性状定义、数据贡献或科研合作，请联系 <a class="sc-link" href="${link("about")}#project-lead">TAB 发起人兼负责人</a>谷际岐。`,
       ),
-    ),
+    ) + contactLinks(t),
+    "contact",
   );
   return introduction + contribute + partners;
 }

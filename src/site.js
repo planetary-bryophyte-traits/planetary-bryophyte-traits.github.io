@@ -84,3 +84,55 @@ if (
     .querySelectorAll("[data-number]")
     .forEach((el) => observer.observe(el));
 }
+
+// The database page works without JavaScript. Index only its public descriptions.
+const lookup = document.querySelector(".sc-lookup");
+if (lookup) {
+  const input = lookup.querySelector("input");
+  const output = lookup.querySelector("output");
+  const results = lookup.querySelector("ul");
+  const zh = document.documentElement.lang.startsWith("zh");
+  const entries = [...document.querySelectorAll(".sc-notes dl > div")].map((item) => {
+    const group = item.closest(".sc-rows > div").querySelector("dt").textContent;
+    const name = item.querySelector("dt").textContent;
+    const definition = item.querySelector("dd").textContent;
+    const record = document.createElement("li");
+    const anchor = document.createElement("a");
+    anchor.href = "#" + item.id;
+    anchor.textContent = name;
+    const caption = document.createElement("small");
+    caption.textContent = group;
+    anchor.append(caption);
+    record.append(anchor);
+    return { record, name: name.toLowerCase(), text: [name, group, definition].join(" ").toLowerCase() };
+  });
+  function findNotes() {
+    const term = input.value.trim().toLowerCase();
+    const words = term.split(/\s+/);
+    const matches = term ? entries.filter(({ text }) => words.every((word) => text.includes(word))) : [];
+    matches.sort((a, b) => Number(b.name.includes(term)) - Number(a.name.includes(term)));
+    results.replaceChildren(...matches.map((entry) => entry.record));
+    results.scrollTop = 0;
+    const n = matches.length;
+    output.textContent = !term ? "" : zh
+      ? n ? `找到 ${n} 条说明` : "没有匹配的说明，请尝试其他关键词。"
+      : n ? `${n} matching description${n === 1 ? "" : "s"}` : "No descriptions found. Try another term.";
+  }
+  function revealNote(hash) {
+    const item = document.getElementById(hash.slice(1));
+    if (!item?.matches(".sc-notes dl > div")) return;
+    item.closest(".sc-details").open = true;
+    item.closest(".sc-notes").open = true;
+    item.focus({ preventScroll: true });
+    item.scrollIntoView({ block: "start" });
+  }
+  results.addEventListener("click", (event) => {
+    const anchor = event.target.closest("a");
+    if (anchor && anchor.hash === location.hash) revealNote(anchor.hash);
+  });
+  input.addEventListener("input", findNotes);
+  window.addEventListener("hashchange", () => revealNote(location.hash));
+  lookup.hidden = false;
+  findNotes();
+  revealNote(location.hash);
+}
