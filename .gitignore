@@ -1,5 +1,10 @@
 # Private local inputs, generated files and QA outputs
 /private/
+/release/
+glossary.json
+*.RData
+*.rds
+*.parquet
 /.qa/
 /dist/
 /node_modules/

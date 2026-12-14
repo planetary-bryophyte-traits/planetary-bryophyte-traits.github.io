@@ -4,7 +4,6 @@ import {
   writeFile,
   copyFile,
   readdir,
-  lstat,
 } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -65,47 +64,6 @@ for (const name of [
 const credits = JSON.parse(
   await readFile(path.join(root, "assets/media/credits.json"), "utf8"),
 );
-// This optional file is a deliberately prepared public subset. Local data is never a build input.
-const reviewedPath = path.join(root, "release", "glossary.json");
-let reviewedCount = 0;
-const reviewedStat = await lstat(reviewedPath).catch((e) => {
-  if (e.code !== "ENOENT") throw e;
-});
-if (reviewedStat) {
-  if (!reviewedStat.isFile())
-    throw Error("Reviewed glossary must be a regular file.");
-  const input = JSON.parse(await readFile(reviewedPath, "utf8"));
-  const keys = [
-    "id",
-    "name",
-    "definition",
-    "category",
-    "domain",
-    "dataType",
-    "selected",
-  ];
-  const seen = new Set();
-  if (input.format !== "tab-glossary-v1" || !Array.isArray(input.records))
-    throw Error("Unrecognized release format");
-  const records = input.records.map((row) => {
-    if (
-      !keys.every((k) => typeof row[k] === "string") ||
-      !row.id ||
-      seen.has(row.id) ||
-      !["Yes", "No"].includes(row.selected)
-    )
-      throw Error("Invalid release record");
-    seen.add(row.id);
-    return Object.fromEntries(keys.map((k) => [k, row[k]]));
-  });
-  if (records.length) {
-    await emit(
-      "assets/data/glossary.json",
-      JSON.stringify({ format: input.format, records }),
-    );
-    reviewedCount = records.length;
-  }
-}
 function creditPage(lang, ctx) {
   const t = locale(lang);
   const safe = (value) =>
@@ -135,12 +93,7 @@ for (const lang of ["en", "zh"])
       canonical: (slug, language) =>
         new URL(route(slug, language), origin).href,
     };
-    const explorer =
-      '<div id="explorer" data-preview="false"' +
-      (reviewedCount
-        ? ' data-dictionary-url="' + ctx.asset("data/glossary.json") + '"'
-        : "") +
-      "></div>";
+    const explorer = '<div id="explorer" data-preview="false"></div>';
     const contents =
       page === "home"
         ? home(lang, ctx)
@@ -170,5 +123,5 @@ for (const item of entries) {
     throw Error("Unexpected deployment file: " + name);
 }
 console.log(
-  `Built ${urls.length} pages and verified ${files.size} release files. Public dictionary rows: ${reviewedCount}.`,
+  `Built ${urls.length} pages and verified ${files.size} release files. Public build contains explanatory content only.`,
 );

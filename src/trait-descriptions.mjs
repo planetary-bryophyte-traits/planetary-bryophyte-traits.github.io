@@ -73,7 +73,7 @@ export const descriptions = {
       "The costa is a thickened rib in a moss leaf. A blade may lack a costa, have a single rib or have two. A single costa can fork along its course.",
       "中肋是藓类叶片中加厚的肋状结构。叶片可无中肋、具单中肋或双中肋，单中肋在延伸过程中还可能分叉。"],
     ["Costa length and surface", "中肋长度与表面",
-      "The costa may end a quarter or halfway up the blade, reach the apex (percurrent) or project beyond it (excurrent). Descriptions also distinguish weak and robust costae and note spines on the dorsal surface.",
+      "The costa may end one-quarter or one-half of the way up the blade, reach the apex (percurrent) or project beyond it (excurrent). Descriptions also distinguish weak and robust costae and note spines on the dorsal surface.",
       "中肋可止于叶长的四分之一或二分之一处，或达叶尖、突出叶尖。还可区分中肋的粗细强弱，记录背面有无刺状突起。"],
     ["Marginal teeth", "叶缘齿",
       "An entire margin lacks teeth. Toothed leaves differ in where the teeth occur, their size and sharpness, whether they are single or paired, and how many cells form each tooth.",
@@ -116,7 +116,7 @@ export const descriptions = {
     ["Air chambers", "气室",
       "Air spaces in a liverwort thallus may be absent, occur in a single layer or form several layers. Some chambers contain photosynthetic filaments.",
       "苔类叶状体可无气室，也可有单层或多层气室。部分气室内具有进行光合作用的同化丝。"],
-    ["Air pores", "气孔构造",
+    ["Air pores", "叶状体通气孔",
       "A pore connects an air chamber to the surface. Descriptions distinguish simple and complex openings, including barrel-shaped pores, and count the surrounding cells.",
       "通气孔连接气室与叶状体表面。可区分简单型和复杂型，包括桶形孔，并记录孔周围的细胞数。"],
     ["Ventral scales", "腹鳞片",
@@ -316,8 +316,8 @@ export const descriptions = {
   ],
   "Longevity": [
     ["Generation length", "世代长度",
-      "Generation length describes the time between successive generations. The compilation uses the categories attributed to Bergamini and colleagues (2019) and distinguishes them from the lifespan of a single shoot.",
-      "世代长度描述相邻世代之间的时间间隔。汇编沿用 Bergamini 等（2019）的分类，并将其与单个枝条的寿命区分开。"],
+      "Generation length is the mean age of the parents when they produced the current cohort. For bryophytes, Bergamini and colleagues (2019) use life-history information to estimate this interval in years.",
+      "世代长度指产生当代新个体时，其亲本的平均年龄。Bergamini 等（2019）依据苔藓植物的生活史信息估算这一时间，单位为年。"],
   ],
   "Life-history strategy": [
     ["Life strategy", "生活史策略",
