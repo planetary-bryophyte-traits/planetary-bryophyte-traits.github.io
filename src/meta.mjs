@@ -2,8 +2,8 @@ export const pages = {
   home: [
     ["Home", "首页"],
     [
-      "Traits Across Bryophytes (TAB) is a global bryophyte trait database. Explore descriptions of moss, liverwort and hornwort traits, from leaf anatomy to reproductive strategies.",
-      "全球苔藓植物性状库（Traits Across Bryophytes，TAB）汇集藓类、苔类与角苔类的性状描述，可按术语查阅叶片解剖、繁殖与生活史等特征。",
+      "Traits Across Bryophytes (TAB) is a global bryophyte trait database. Explore bryophyte traits from leaf anatomy and spore size to reproduction and life history.",
+      "全球苔藓植物性状库（Traits Across Bryophytes，TAB）的英文副标题为 A Planetary Synthesis of Bryophyte Traits。可按术语查阅藓类、苔类与角苔类的形态、繁殖与生活史特征。",
     ],
   ],
   about: [

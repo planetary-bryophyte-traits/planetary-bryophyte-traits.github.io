@@ -14,7 +14,7 @@ export function shell(page, lang, ctx, content) {
     lnav = t("Navigation", "导航");
   const description = pages[page][1][lang === "en" ? 0 : 1];
   const searchTitle = page === "home"
-    ? t("Traits Across Bryophytes (TAB) | Global Bryophyte Trait Database", "全球苔藓植物性状库（TAB）｜Traits Across Bryophytes")
+    ? t("Traits Across Bryophytes | A Planetary Synthesis of Bryophyte Traits", "全球苔藓植物性状库（TAB）｜Traits Across Bryophytes")
     : title + " · TAB";
   const siteName = {
     "@context": "https://schema.org",

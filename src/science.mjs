@@ -126,7 +126,14 @@ function about({ t, asset, link }) {
     ) + contactLinks(t),
     "project-lead",
   );
-  return origin + lead + context + questions;
+  const projectName = section(
+    t("Project name", "项目名称"),
+    paragraph(t(
+      "If you found TAB by searching for “Traits Across Bryophyte”, the project uses the plural <i>Bryophytes</i>. Its full title is <i>Traits Across Bryophytes — A Planetary Synthesis of Bryophyte Traits</i>.",
+      "如果你使用“Traits Across Bryophyte”查找 TAB，引用时请使用复数 Bryophytes。项目完整英文名称为 <i lang='en'>Traits Across Bryophytes — A Planetary Synthesis of Bryophyte Traits</i>。"
+    )),
+  );
+  return origin + lead + context + questions + projectName;
 }
 
 // Original schematic of a typical moss shoot. Repeated, overlapping leaf outlines are stylised.
@@ -330,7 +337,7 @@ function database({ t, link, zh }) {
     ],
   ];
   const finder = `<div class="sc-finder" id="descriptions">
-    <div><h2>${t("Trait descriptions", "性状详解")}</h2>
+    <div><h2>${t("Bryophyte traits", "苔藓植物性状详解")}</h2>
     <p>${t("Open a group below to see how each character is described. A single character can have several coded states. The examples explain the terminology and do not imply that every species has been assessed.", "展开下方分组，可查看各项特征的含义与记录方式。一个性状可以有多个编码状态。示例用于解释术语，具体物种的记录完整程度需另行核实。")}</p></div>
     <div class="sc-lookup" hidden>
       <label for="find-description">${t("Find a description", "查找性状说明")}</label>
