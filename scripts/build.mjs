@@ -111,6 +111,7 @@ await emit(
     urls.map((u) => "<url><loc>" + u + "</loc></url>").join("") +
     "</urlset>",
 );
+await emit("robots.txt", `User-agent: *\nAllow: /\n\nSitemap: ${new URL("sitemap.xml", origin).href}\n`);
 await emit(".nojekyll", "");
 const entries = await readdir(out, { recursive: true, withFileTypes: true });
 for (const item of entries) {
