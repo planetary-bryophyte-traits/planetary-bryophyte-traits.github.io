@@ -70,7 +70,7 @@ export function home(lang, { asset, link }) {
   ];
   return `<section class="hero" aria-labelledby="hero-title" data-slides="${encodeURIComponent(JSON.stringify(slides.map(([file, title]) => ({ url: asset("media/" + file), title }))))}">
  <img class="hero-photo" src="${asset("media/" + slides[0][0])}" alt="" fetchpriority="high"><div class="hero-shade"></div>
- <div class="wrap hero-frame"><div class="hero-copy"><div class="eyebrow hero-tag"><span></span>${t("Global bryophyte trait database", "全球苔藓植物性状库")}</div>
+ <div class="wrap hero-frame"><div class="hero-copy"><div class="eyebrow hero-tag"><span></span>${t("Global bryophyte trait database", "行星苔藓植物性状综合项目")}</div>
  <h1 id="hero-title" lang="en">Traits Across <br><em>Bryophytes</em></h1>
  <p class="hero-sub">${t("A Planetary Synthesis of Bryophyte Traits", "构建苔藓植物性状的行星全景")}</p>
  <div class="actions"><a class="button bright" href="${link("traits")}">${icon("lens", 17)}${t("Explore traits", "探索性状")}</a><a class="button outline" href="${link("about")}">${t("About TAB", "关于 TAB")}</a></div></div>

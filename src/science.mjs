@@ -121,7 +121,7 @@ function about({ t, asset, link }) {
     paragraph(
       t(
         'Jiqi Gu is a PhD student in ecology at Beijing Normal University and a doctoral researcher at the University of Jyväskylä. Gu founded and leads Traits Across Bryophytes (TAB) and is a member of <a class="sc-link" href="https://www.helsinki.fi/en/projects/lifeplan">LIFEPLAN</a> (A Planetary Inventory of Life), an international biodiversity monitoring project.',
-        "谷际岐是行星苔藓植物性状联合项目（Traits Across Bryophytes，TAB）发起人兼负责人，北京师范大学生态学在读博士生、于韦斯屈莱大学博士研究员，同时也是国际生物多样性监测项目 LIFEPLAN（行星生命清查）成员。",
+        "谷际岐是行星苔藓植物性状综合项目（Traits Across Bryophytes，TAB）发起人兼负责人，北京师范大学生态学在读博士生、于韦斯屈莱大学博士研究员，同时也是国际生物多样性监测项目 LIFEPLAN（行星生命清查）成员。",
       ),
     ) + contactLinks(t),
     "project-lead",

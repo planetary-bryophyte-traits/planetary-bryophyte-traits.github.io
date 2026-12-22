@@ -14,14 +14,14 @@ export function shell(page, lang, ctx, content) {
     lnav = t("Navigation", "导航");
   const description = pages[page][1][lang === "en" ? 0 : 1];
   const searchTitle = page === "home"
-    ? t("Traits Across Bryophytes | A Planetary Synthesis of Bryophyte Traits", "全球苔藓植物性状库（TAB）｜Traits Across Bryophytes")
+    ? t("Traits Across Bryophytes | A Planetary Synthesis of Bryophyte Traits", "行星苔藓植物性状综合项目（TAB）｜Traits Across Bryophytes")
     : title + " · TAB";
   const siteName = {
     "@context": "https://schema.org",
     "@type": "WebSite",
     url: canonical("home", "en"),
     name: "Traits Across Bryophytes",
-    alternateName: ["TAB", "全球苔藓植物性状库"],
+    alternateName: ["TAB", "全球苔藓植物性状库", "行星苔藓植物性状综合项目"],
   };
   const footGroup = (name, slugs) =>
     `<div><h2>${name}</h2>${slugs.map((p) => navLink(p)).join("")}</div>`;
