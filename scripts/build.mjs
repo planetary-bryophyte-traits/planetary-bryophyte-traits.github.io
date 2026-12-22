@@ -22,6 +22,8 @@ const route = (page, lang) =>
   (lang === "zh" ? "zh/" : "") + (page === "home" ? "" : page + "/");
 const files = new Set();
 const media = [
+  "cover-bryophytes.webp",
+  "cover-moss.webp",
   "hero.webp",
   "moss.webp",
   "hornwort.webp",
@@ -76,7 +78,7 @@ function creditPage(lang, ctx) {
     credits
       .map(
         (c) =>
-          `<article class="credit"><img src="${ctx.asset("media/" + c.file)}" loading="lazy" alt=""><div><h2>${safe(t(c.title, c.titleZh))}</h2><p>${safe(c.author)} · ${c.licenseUrl ? `<a href="${safe(c.licenseUrl)}">${safe(c.license)}</a>` : t("Project artwork", "项目提供的品牌素材")}${c.source ? ` · <a href="${safe(c.source)}">${t("Original image", "原图来源")}</a>` : ""}</p><small>${safe(t(c.changes, c.changesZh))}</small></div></article>`,
+          `<article class="credit"><img src="${ctx.asset("media/" + c.file)}" loading="lazy" alt=""><div><h2>${safe(t(c.title, c.titleZh))}</h2><p>${safe(c.author)} · ${c.licenseUrl ? `<a href="${safe(c.licenseUrl)}">${safe(c.license)}</a>` : c.license ? t("Project artwork", "项目提供的品牌素材") : t("Contributed photograph", "供稿照片")}${c.source ? ` · <a href="${safe(c.source)}">${t("Original image", "原图来源")}</a>` : ""}</p><small>${safe(t(c.changes, c.changesZh))}</small></div></article>`,
       )
       .join("") +
     `</div><section class="font-credits"><h2>${t("Typography", "字体")}</h2><p>DM Sans · <a href="${ctx.asset("fonts/DM-Sans-OFL.txt")}">SIL Open Font License</a><br>Instrument Serif · <a href="${ctx.asset("fonts/Instrument-OFL.txt")}">SIL Open Font License</a></p></section>`

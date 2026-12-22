@@ -1,5 +1,27 @@
 [
   {
+    "file": "cover-bryophytes.webp",
+    "title": "Bryophytes in close-up",
+    "titleZh": "苔藓植物近景",
+    "author": "Wenzhuan Huang",
+    "source": "",
+    "license": "",
+    "licenseUrl": "",
+    "changes": "Photograph supplied for the TAB homepage. Converted to WebP.",
+    "changesZh": "为 TAB 首页提供的照片，已转换为 WebP。"
+  },
+  {
+    "file": "cover-moss.webp",
+    "title": "Moss shoots in close-up",
+    "titleZh": "藓类枝条近景",
+    "author": "Wenzhuan Huang",
+    "source": "",
+    "license": "",
+    "licenseUrl": "",
+    "changes": "Photograph supplied for the TAB homepage. Converted to WebP.",
+    "changesZh": "为 TAB 首页提供的照片，已转换为 WebP。"
+  },
+  {
     "file": "hero.webp",
     "title": "Mossy Forest Floor",
     "titleZh": "森林地表的藓类孢子体",

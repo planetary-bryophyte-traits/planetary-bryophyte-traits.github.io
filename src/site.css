@@ -609,6 +609,11 @@ summary::-webkit-details-marker {
   font-size: 0.77rem;
   color: #c0d1c1;
 }
+.footer-photo-credit {
+  margin-top: 8px;
+  font-size: 0.75rem;
+  color: #c0d1c1;
+}
 :lang(zh-CN) .inner-head h1,
 :lang(zh-CN) .section-heading h2,
 :lang(zh-CN) .field-note h2,
