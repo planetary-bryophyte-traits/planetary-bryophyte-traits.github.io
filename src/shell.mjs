@@ -21,7 +21,7 @@ export function shell(page, lang, ctx, content) {
     "@type": "WebSite",
     url: canonical("home", "en"),
     name: "Traits Across Bryophytes",
-    alternateName: ["TAB", "全球苔藓植物性状库", "行星苔藓植物性状综合项目"],
+    alternateName: ["TAB", "Traits Across Bryophytes (TAB)", "全球苔藓植物性状综合项目", "全球苔藓植物性状库", "行星苔藓植物性状综合项目"],
   };
   const footGroup = (name, slugs) =>
     `<div><h2>${name}</h2>${slugs.map((p) => navLink(p)).join("")}</div>`;

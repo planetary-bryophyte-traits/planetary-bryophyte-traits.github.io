@@ -3,7 +3,7 @@ export const pages = {
     ["Home", "首页"],
     [
       "Traits Across Bryophytes (TAB) is a global bryophyte trait database. Explore bryophyte traits from leaf anatomy and spore size to reproduction and life history.",
-      "行星苔藓植物性状综合项目（Traits Across Bryophytes，TAB）旨在建设全球苔藓植物性状库。可按术语查阅藓类、苔类与角苔类的形态、繁殖与生活史特征。",
+      "行星苔藓植物性状综合项目又称全球苔藓植物性状综合项目，英文名为 Traits Across Bryophytes（TAB），旨在建设全球苔藓植物性状库。可按术语查阅藓类、苔类与角苔类的形态、繁殖与生活史特征。",
     ],
   ],
   about: [
