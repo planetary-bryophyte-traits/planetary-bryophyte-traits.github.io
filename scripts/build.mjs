@@ -105,13 +105,31 @@ for (const lang of ["en", "zh"])
             ? explorer
             : sciencePage(page, lang, ctx);
     await emit(dir + "index.html", shell(page, lang, ctx, contents));
-    urls.push(ctx.canonical(page, lang));
+    const alternates = [
+      ["en", ctx.canonical(page, "en")],
+      ["zh-CN", ctx.canonical(page, "zh")],
+      ["x-default", ctx.canonical(page, "en")],
+    ];
+    const alternateLinks = alternates.map(
+      ([language, href]) =>
+        `    <xhtml:link rel="alternate" hreflang="${language}" href="${href}" />`,
+    );
+    urls.push([
+      "  <url>",
+      `    <loc>${ctx.canonical(page, lang)}</loc>`,
+      ...alternateLinks,
+      "  </url>",
+    ].join("\n"));
   }
 await emit(
   "sitemap.xml",
-  '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' +
-    urls.map((u) => "<url><loc>" + u + "</loc></url>").join("") +
+  [
+    '<?xml version="1.0" encoding="UTF-8"?>',
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">',
+    ...urls,
     "</urlset>",
+    "",
+  ].join("\n"),
 );
 await emit("robots.txt", `User-agent: *\nAllow: /\n\nSitemap: ${new URL("sitemap.xml", origin).href}\n`);
 const indexNowKey = "a512b64ca5824616bc2ba04d3fcc6c4d";
