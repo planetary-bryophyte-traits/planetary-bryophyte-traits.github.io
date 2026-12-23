@@ -134,6 +134,7 @@ await emit(
 await emit("robots.txt", `User-agent: *\nAllow: /\n\nSitemap: ${new URL("sitemap.xml", origin).href}\n`);
 const indexNowKey = "a512b64ca5824616bc2ba04d3fcc6c4d";
 await emit(indexNowKey + ".txt", indexNowKey);
+await emit("BingSiteAuth.xml", null, "assets/BingSiteAuth.xml");
 await emit(".nojekyll", "");
 const entries = await readdir(out, { recursive: true, withFileTypes: true });
 for (const item of entries) {
