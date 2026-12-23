@@ -28,6 +28,7 @@ export function shell(page, lang, ctx, content) {
       "全球苔藓植物性状综合项目",
       "全球苔藓植物性状库",
       "Globe Bryophytes Traits",
+      "World Bryophytes Traits",
     ],
   };
   const footGroup = (name, slugs) =>

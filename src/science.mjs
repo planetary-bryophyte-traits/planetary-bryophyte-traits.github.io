@@ -129,8 +129,8 @@ function about({ t, asset, link }) {
   const projectName = section(
     t("Project name", "项目名称"),
     paragraph(t(
-      "If you found TAB by searching for “Traits Across Bryophyte”, the project uses the plural <i>Bryophytes</i>. Its full title is <i>Traits Across Bryophytes — A Planetary Synthesis of Bryophyte Traits</i>. Globe Bryophytes Traits is a search name for the same global bryophyte trait project.",
-      "如果你使用“Traits Across Bryophyte”查找 TAB，引用时请使用复数 Bryophytes。项目完整英文名称为 <i lang='en'>Traits Across Bryophytes — A Planetary Synthesis of Bryophyte Traits</i>。<span lang='en'>Globe Bryophytes Traits</span> 也是本项目的英文检索名称。"
+      "If you found TAB by searching for “Traits Across Bryophyte”, the project uses the plural <i>Bryophytes</i>. Its full title is <i>Traits Across Bryophytes — A Planetary Synthesis of Bryophyte Traits</i>. Globe Bryophytes Traits and World Bryophytes Traits are search names for the same global bryophyte trait project.",
+      "如果你使用“Traits Across Bryophyte”查找 TAB，引用时请使用复数 Bryophytes。项目完整英文名称为 <i lang='en'>Traits Across Bryophytes — A Planetary Synthesis of Bryophyte Traits</i>。<span lang='en'>Globe Bryophytes Traits</span> 和 <span lang='en'>World Bryophytes Traits</span> 都是本项目的英文检索名称。"
     )),
   );
   return origin + lead + context + questions + projectName;
